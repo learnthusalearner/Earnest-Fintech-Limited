@@ -25,7 +25,7 @@ export default function Login() {
     if (!email) {
       newErrors.email = "Email is required";
       isValid = false;
-    } else if (!/\S+@\S+\.\S+/.test(email)) {
+    } else if (!email.includes('@') || !email.includes('.')) {
       newErrors.email = "Email is invalid";
       isValid = false;
     }

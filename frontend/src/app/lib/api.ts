@@ -1,6 +1,6 @@
 import { api } from './axios';
 
-export interface Task {
+export interface Task{
   id: string;
   title: string;
   description: string;
@@ -14,13 +14,13 @@ const mapTask = (t: any): Task => ({
   completed: t.status === 'completed'
 });
 
-export async function getTasks(): Promise<Task[]> {
+export async function getTasks():Promise<Task[]> {
   const response = await api.get<{ tasks: any[] }>('/tasks');
   return (response.data.tasks || []).map(mapTask);
 }
 
 export async function createTask(
-  task: Omit<Task, "id" | "createdAt" | "updatedAt">
+  task: Omit<Task, "id"|"createdAt"|"updatedAt">
 ): Promise<Task> {
   const payload = {
     title: task.title,
@@ -31,21 +31,21 @@ export async function createTask(
   return mapTask(response.data.task);
 }
 
-export async function updateTask(id: string, updates: Partial<Task>): Promise<Task> {
+export async function updateTask(id:string,updates: Partial<Task>): Promise<Task> {
   const payload: any = { ...updates };
   if (updates.completed !== undefined) {
     payload.status = updates.completed ? 'completed' : 'pending';
     delete payload.completed;
   }
-  const response = await api.patch<{ task: any }>(`/tasks/${id}`, payload);
+  const response = await api.patch<{task:any }>(`/tasks/${id}`, payload);
   return mapTask(response.data.task);
 }
 
-export async function deleteTask(id: string): Promise<void> {
+export async function deleteTask(id:string): Promise<void> {
   await api.delete(`/tasks/${id}`);
 }
 
-export async function toggleTaskCompletion(id: string): Promise<Task> {
+export async function toggleTaskCompletion(id:string): Promise<Task> {
   const response = await api.patch<{ task: any }>(`/tasks/${id}/toggle`);
   return mapTask(response.data.task);
 }

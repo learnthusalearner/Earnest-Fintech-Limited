@@ -44,7 +44,7 @@ export default function Register() {
     if (!formData.email) {
       newErrors.email = "Email is required";
       isValid = false;
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+    } else if (!formData.email.includes('@') || !formData.email.includes('.')) {
       newErrors.email = "Email is invalid";
       isValid = false;
     }

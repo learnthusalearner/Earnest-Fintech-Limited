@@ -8,11 +8,11 @@ const prisma = new PrismaClient().$extends(withAccelerate());
 export class AuthService {
   async register(data:any) {
     const existingUser = await prisma.user.findUnique({
-      where: { email: data.email },
+      where: {email:data.email},
     });
 
-    if (existingUser) {
-      throw { status: 400, message: 'Email already exists' };
+    if (existingUser){
+      throw {status:400, message:'Email already exists'};
     }
 
     const hashedPassword = await hashPassword(data.password);
@@ -25,28 +25,28 @@ export class AuthService {
       },
     });
 
-    return { message: 'User registered successfully' };
-  }
+    return {message:'User registered successfully'};
+  } 
 
-  async login(data: any) {
+  async login(data:any) {
     const user = await prisma.user.findUnique({
-      where: { email: data.email },
+      where:{email:data.email},
     });
 
     if (!user) {
-      throw { status: 401, message: 'Invalid credentials' };
+      throw {status:401, message:'Invalid credentials'};
     }
 
     const isMatch = await comparePassword(data.password, user.password);
     if (!isMatch) {
-      throw { status: 401, message: 'Invalid credentials' };
+      throw {status: 401, message: 'Invalid credentials'};
     }
 
-    const { accessToken, refreshToken } = generateTokens(user.id);
+    const {accessToken,refreshToken} = generateTokens(user.id);
 
     await prisma.user.update({
-      where: { id: user.id },
-      data: { refreshToken },
+      where: {id: user.id},
+      data: {refreshToken},
     });
 
     return {
@@ -60,7 +60,7 @@ export class AuthService {
     };
   }
 
-  async refresh(refreshToken: string) {
+  async refresh(refreshToken: string){
     let payload;
     try {
       payload = verifyRefreshToken(refreshToken);
@@ -92,6 +92,6 @@ export class AuthService {
       data: { refreshToken: null },
     });
 
-    return { message: 'Logged out successfully' };
+    return {message: 'Logged out successfully'};
   }
 }

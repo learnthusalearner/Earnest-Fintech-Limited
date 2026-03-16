@@ -39,7 +39,7 @@ export default function Dashboard() {
     loadTasks();
   }, [router]);
 
-  const loadTasks = async () => {
+  const loadTasks = async()=>{
     try {
       setLoading(true);
       const data = await getTasks();
@@ -51,7 +51,7 @@ export default function Dashboard() {
     }
   };
 
-  const handleLogout = () => {
+  const handleLogout =()=>{
     localStorage.removeItem("accessToken");
     localStorage.removeItem("refreshToken");
     localStorage.removeItem("user");
@@ -69,7 +69,7 @@ export default function Dashboard() {
     }
   };
 
-  const handleUpdateTask = async (id: string, updates: Partial<Task>) => {
+  const handleUpdateTask = async (id:string, updates: Partial<Task>) => {
     try {
       const updatedTask = await updateTask(id, updates);
       setTasks(tasks.map((t) => (t.id === id ? updatedTask : t)));
@@ -91,7 +91,7 @@ export default function Dashboard() {
     }
   };
 
-  const handleToggleComplete = async (id: string) => {
+  const handleToggleComplete = async (id:string) => {
     try {
       const updatedTask = await toggleTaskCompletion(id);
       setTasks(tasks.map((t) => (t.id === id ? updatedTask : t)));
@@ -146,7 +146,7 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen relative overflow-hidden bg-slate-50 dark:bg-[#0B0F19] selection:bg-blue-500/30 p-4 md:p-8">
-      {/* Animated Deep Background Elements (Similar to auth) */}
+      {/* animated Deep Background Elements (Similar to auth) */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <div className="absolute top-[-10%] right-[-5%] w-[40%] h-[40%] rounded-full bg-blue-500/10 blur-[120px] mix-blend-screen" />
         <div className="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-purple-600/10 blur-[130px] mix-blend-screen" />

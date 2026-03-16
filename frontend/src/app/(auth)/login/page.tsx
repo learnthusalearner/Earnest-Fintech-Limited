@@ -16,10 +16,10 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [errors, setErrors] = useState({ email: "", password: "" });
+  const [errors, setErrors] = useState({ email:"", password:"" });
 
   const validateForm = () => {
-    const newErrors = { email: "", password: "" };
+    const newErrors = { email:"", password:"" };
     let isValid = true;
 
     if (!email) {

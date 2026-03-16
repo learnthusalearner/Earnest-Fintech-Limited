@@ -9,10 +9,11 @@ export const api = axios.create({
   },
 });
 
-// Add a request interceptor to attach the access token
+// used to attach the access token
 api.interceptors.request.use(
   (config) => {
-    // Only access localStorage on the client side
+    // window is a global object in the browser and undefined in the server
+    // so we check if window is defined before accessing localStorage
     if (typeof window !== 'undefined') {
       const token = localStorage.getItem('accessToken');
       if (token && config.headers) {
@@ -26,7 +27,7 @@ api.interceptors.request.use(
   }
 );
 
-// Add a response interceptor to handle 401s and refresh the token
+// response interceptor to handle unauthorized eror and refresh the token
 api.interceptors.response.use(
   (response) => {
     return response;
@@ -34,8 +35,8 @@ api.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config;
 
-    // If the error status is 401 and there is no originalRequest._retry flag,
-    // it means the token has expired and we need to refresh it
+    // If the error status is 401 and there is no originalRequest._retry flag
+    // it means the token has expired and avoiding to retry again and again
     if (error.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
 
@@ -44,7 +45,7 @@ api.interceptors.response.use(
           const refreshToken = localStorage.getItem('refreshToken');
           
           if (!refreshToken) {
-            // No refresh token, redirect to login via window navigation
+            // No refresh token, redirect to login via window navigation cause unauthorized access
             localStorage.removeItem('accessToken');
             window.location.href = '/login';
             return Promise.reject(error);
@@ -55,17 +56,17 @@ api.interceptors.response.use(
             refreshToken,
           });
 
-          // Save the new tokens
+          // saving the new tokens
           const { accessToken, refreshToken: newRefreshToken } = response.data;
           localStorage.setItem('accessToken', accessToken);
           localStorage.setItem('refreshToken', newRefreshToken);
 
-          // Retry the original request with the new access token
+          // retrying the original request with the new access tokens
           originalRequest.headers.Authorization = `Bearer ${accessToken}`;
           return api(originalRequest);
         }
       } catch (refreshError) {
-        // Refresh token is expired or invalid, clear local storage and redirect to login
+        // refresh token is expired or invalid, clear local storage and redirect to login
         if (typeof window !== 'undefined') {
           localStorage.removeItem('accessToken');
           localStorage.removeItem('refreshToken');

@@ -4,7 +4,7 @@ import { TaskService } from '../services/task.service';
 const taskService = new TaskService();
 
 export class TaskController {
-  async createTask(req: Request, res: Response, next: NextFunction) {
+  async createTask(req:Request,res:Response,next:NextFunction) {
     try {
       if (!(req as any).user?.id) throw { status: 401, message: 'Unauthorized' };
       const result = await taskService.createTask((req as any).user.id, req.body);
@@ -14,7 +14,7 @@ export class TaskController {
     }
   }
 
-  async getTasks(req: Request, res: Response, next: NextFunction) {
+  async getTasks(req:Request,res:Response,next:NextFunction) {
     try {
       if (!(req as any).user?.id) throw { status: 401, message: 'Unauthorized' };
       const result = await taskService.getTasks((req as any).user.id, req.query);
@@ -24,7 +24,7 @@ export class TaskController {
     }
   }
 
-  async getTask(req: Request, res: Response, next: NextFunction) {
+  async getTask(req:Request,res:Response,next:NextFunction) {
     try {
       if (!(req as any).user?.id) throw { status: 401, message: 'Unauthorized' };
       const result = await taskService.getTask((req as any).user.id, req.params.id as string);
@@ -34,7 +34,7 @@ export class TaskController {
     }
   }
 
-  async updateTask(req: Request, res: Response, next: NextFunction) {
+  async updateTask(req:Request,res:Response,next:NextFunction) {
     try {
       if (!(req as any).user?.id) throw { status: 401, message: 'Unauthorized' };
       const result = await taskService.updateTask((req as any).user.id, req.params.id as string, req.body);
@@ -44,7 +44,7 @@ export class TaskController {
     }
   }
 
-  async deleteTask(req: Request, res: Response, next: NextFunction) {
+  async deleteTask(req:Request,res:Response,next:NextFunction) {
     try {
       if (!(req as any).user?.id) throw { status: 401, message: 'Unauthorized' };
       const result = await taskService.deleteTask((req as any).user.id, req.params.id as string);
@@ -54,7 +54,7 @@ export class TaskController {
     }
   }
 
-  async toggleTask(req: Request, res: Response, next: NextFunction) {
+  async toggleTask(req:Request,res:Response,next:NextFunction) {
     try {
       if (!(req as any).user?.id) throw { status: 401, message: 'Unauthorized' };
       const result = await taskService.toggleTask((req as any).user.id, req.params.id as string);

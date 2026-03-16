@@ -8,7 +8,7 @@ const router = Router();
 const taskController = new TaskController();
 
 const validate = (schema: any) => 
-  (req: Request, res: Response, next: NextFunction) => {
+  (req:Request,res:Response,next:NextFunction) => {
     try {
       schema.parse({
         body: req.body,
@@ -21,14 +21,14 @@ const validate = (schema: any) =>
     }
   };
 
-// Apply auth middleware to all task routes
+// appling auth middleware to all rouetes
 router.use(authMiddleware);
 
-router.post('/', validate(createTaskSchema as any), taskController.createTask);
-router.get('/', validate(taskQuerySchema as any), taskController.getTasks);
-router.get('/:id', taskController.getTask);
-router.patch('/:id', validate(updateTaskSchema as any), taskController.updateTask);
-router.delete('/:id', taskController.deleteTask);
-router.patch('/:id/toggle', taskController.toggleTask);
+router.post('/',validate(createTaskSchema as any),taskController.createTask);
+router.get('/',validate(taskQuerySchema as any),taskController.getTasks);
+router.get('/:id',taskController.getTask);
+router.patch('/:id',validate(updateTaskSchema as any),taskController.updateTask);
+router.delete('/:id',taskController.deleteTask);
+router.patch('/:id/toggle',taskController.toggleTask);
 
 export default router;

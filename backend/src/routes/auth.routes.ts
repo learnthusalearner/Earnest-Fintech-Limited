@@ -8,7 +8,7 @@ const router = Router();
 const authController = new AuthController();
 
 const validate = (schema: any) => 
-  (req: Request, res: Response, next: NextFunction) => {
+  (req:Request,res:Response,next:NextFunction) => {
     try {
       schema.parse({
         body: req.body,

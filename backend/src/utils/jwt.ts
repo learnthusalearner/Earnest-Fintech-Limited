@@ -5,7 +5,7 @@ export interface TokenPayload {
   userId: string;
 }
 
-export const generateTokens = (userId: string) => {
+export const generateTokens = (userId:string) => {
   const accessToken = jwt.sign({ userId }, env.JWT_ACCESS_SECRET, {
     expiresIn: env.ACCESS_TOKEN_EXPIRES as any,
   });
@@ -14,7 +14,7 @@ export const generateTokens = (userId: string) => {
     expiresIn: env.REFRESH_TOKEN_EXPIRES as any,
   });
 
-  return { accessToken, refreshToken };
+  return { accessToken,refreshToken };
 };
 
 export const verifyAccessToken = (token: string): TokenPayload => {

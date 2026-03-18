@@ -1,7 +1,44 @@
 # Earnest Fintech Limited – Task Management System
 
-## Important Note
+## ⚠️ Important Note
 Backend is hosted on the Render free tier. Because free instances automatically sleep after inactivity, the first API request may take **2–3 minutes** while the backend wakes up. After the server becomes active, the application works normally.
+
+---
+
+## Quick Start (Running Locally)
+
+Since the deployed backend may be slow initially, running locally provides the best experience.
+
+### 1. Backend Setup
+1. Navigate to the backend folder:
+   ```bash
+   cd backend
+   ```
+2. Create an `.env` file in the `backend` directory with the following format:
+   ```env
+   PORT=
+   DATABASE_URL=""
+   JWT_ACCESS_SECRET=""
+   JWT_REFRESH_SECRET=""
+   ACCESS_TOKEN_EXPIRES=""
+   REFRESH_TOKEN_EXPIRES=""
+   ```
+3. Install dependencies and start the server:
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+### 2. Frontend Setup
+1. Open a new terminal and navigate to the frontend folder:
+   ```bash
+   cd frontend
+   ```
+2. Install dependencies and start the frontend:
+   ```bash
+   npm install
+   npm run dev
+   ```
 
 ---
 
